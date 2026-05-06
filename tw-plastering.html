@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TW Plastering & Paint | Tauranga & Mount Maunganui</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --chalk: #f7f5f0;
+  --plaster: #ede9e1;
+  --sand: #d6cfc3;
+  --stone: #9e9488;
+  --clay: #6b5f52;
+  --dark: #2e2720;
+  --ink: #1a1410;
+  --sage: #6b7c62;
+  --sage-light: #8fa082;
+  --white: #fdfcfa;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(253,252,250,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(46,39,32,0.08);
+}
+
+.nav-logo {
+  font-family: 'Marcellus', serif;
+  font-size: 1.3rem;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-logo span { color: var(--sage); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--stone);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sage); }
+
+.nav-cta {
+  background: var(--dark) !important;
+  color: var(--chalk) !important;
+  padding: 0.55rem 1.5rem;
+  border-radius: 2px;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--sage) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  padding-top: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 4rem 5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Texture lines */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.012) 40px,
+    rgba(255,255,255,0.012) 41px
+  );
+}
+
+.hero-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  font-weight: 600;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--sage); display: block; }
+
+.hero-title {
+  font-family: 'Marcellus', serif;
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  line-height: 1;
+  color: var(--chalk);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--sage-light);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: var(--sand);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 380px;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s ease 0.45s both;
+}
+
+.btn-sage {
+  background: var(--sage);
+  color: var(--white);
+  padding: 0.9rem 2.2rem;
+  border: none;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  border-radius: 2px;
+}
+.btn-sage:hover { background: var(--sage-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--sand);
+  padding: 0.9rem 2.2rem;
+  border: 1px solid rgba(214,207,195,0.25);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  border-radius: 2px;
+}
+.btn-ghost:hover { border-color: var(--sage-light); color: var(--sage-light); }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(214,207,195,0.12);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s ease 0.55s both;
+}
+.stat-num {
+  font-family: 'Marcellus', serif;
+  font-size: 2.5rem;
+  color: var(--sage-light);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  margin-top: 0.2rem;
+}
+
+.hero-right {
+  background: var(--plaster);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-right svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--sage);
+  padding: 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.trust-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+/* SECTIONS */
+section { padding: 7rem 3rem; }
+.inner { max-width: 1200px; margin: 0 auto; }
+
+.sec-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sec-tag::before { content: ''; width: 20px; height: 1px; background: var(--sage); display: block; }
+
+.sec-title {
+  font-family: 'Marcellus', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.1;
+  color: var(--dark);
+  margin-bottom: 1.5rem;
+}
+.sec-title em { font-style: italic; color: var(--sage); }
+
+/* SERVICES */
+#services { background: var(--white); }
+
+.services-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: end;
+  margin-bottom: 5rem;
+}
+.services-intro p {
+  font-size: 1rem;
+  color: var(--stone);
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.svc {
+  background: var(--chalk);
+  padding: 2.5rem 2rem;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: default;
+  border-bottom: 3px solid transparent;
+}
+.svc:hover { background: var(--plaster); border-bottom-color: var(--sage); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(46,39,32,0.08); }
+
+.svc-icon {
+  width: 40px; height: 40px;
+  background: var(--plaster);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s;
+}
+.svc:hover .svc-icon { background: rgba(107,124,98,0.15); }
+
+.svc-name {
+  font-family: 'Marcellus', serif;
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin-bottom: 0.75rem;
+}
+.svc-body {
+  font-size: 0.87rem;
+  color: var(--stone);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ABOUT */
+#about { background: var(--plaster); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-card {
+  background: var(--dark);
+  padding: 3.5rem;
+  position: relative;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--sage);
+}
+.about-card::after {
+  content: '';
+  position: absolute;
+  bottom: -12px; right: -12px;
+  width: 100%; height: 100%;
+  border: 1px solid var(--sage);
+  z-index: -1;
+}
+
+.quote-mark {
+  font-family: 'Marcellus', serif;
+  font-size: 5rem;
+  color: var(--sage);
+  opacity: 0.3;
+  line-height: 0.6;
+  margin-bottom: 1rem;
+}
+.quote-text {
+  font-family: 'Marcellus', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--chalk);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+.quote-src {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  font-weight: 600;
+}
+
+.about-content p {
+  font-size: 1rem;
+  color: var(--clay);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.83rem;
+  color: var(--dark);
+  font-weight: 400;
+}
+.check-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--sage);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* PROCESS */
+#process { background: var(--white); }
+
+.proc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.proc-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sage) 20%, var(--sage) 80%, transparent);
+  opacity: 0.3;
+}
+
+.proc-step { padding: 0 1.5rem; text-align: center; }
+
+.proc-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: 'Marcellus', serif;
+  font-size: 1.3rem;
+  color: var(--sage);
+  position: relative; z-index: 1;
+}
+.proc-title {
+  font-family: 'Marcellus', serif;
+  font-size: 1rem;
+  color: var(--dark);
+  margin-bottom: 0.6rem;
+}
+.proc-body {
+  font-size: 0.83rem;
+  color: var(--stone);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* AREA BAND */
+.area-band {
+  background: var(--dark);
+  padding: 1.1rem 3rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+/* CONTACT */
+#contact { background: var(--chalk); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-left > p {
+  font-size: 1rem;
+  color: var(--stone);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 400px;
+  margin-bottom: 3rem;
+}
+
+.ci { margin-bottom: 1.75rem; }
+.ci-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.ci-val {
+  font-size: 1rem;
+  color: var(--dark);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: block;
+}
+a.ci-val:hover { color: var(--sage); }
+
+.c-form {
+  background: var(--white);
+  border: 1px solid rgba(46,39,32,0.1);
+  border-top: 3px solid var(--sage);
+  padding: 3rem;
+}
+.c-form-title {
+  font-family: 'Marcellus', serif;
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin-bottom: 2rem;
+}
+
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { margin-bottom: 1rem; }
+.fg label {
+  display: block;
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--stone);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.fg input, .fg select, .fg textarea {
+  width: 100%;
+  background: var(--chalk);
+  border: 1px solid rgba(46,39,32,0.12);
+  color: var(--dark);
+  padding: 0.75rem 1rem;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.9rem;
+  border-radius: 2px;
+  transition: border-color 0.2s;
+  outline: none;
+  font-weight: 300;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--sage); }
+.fg textarea { resize: vertical; min-height: 100px; }
+.fg select option { background: var(--chalk); }
+
+.c-submit {
+  width: 100%;
+  background: var(--dark);
+  color: var(--chalk);
+  border: none;
+  padding: 1rem;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  transition: all 0.25s;
+}
+.c-submit:hover { background: var(--sage); transform: translateY(-1px); }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.f-logo {
+  font-family: 'Marcellus', serif;
+  font-size: 1.1rem;
+  color: var(--chalk);
+}
+.f-logo span { color: var(--sage-light); }
+.f-sub { font-size: 0.68rem; color: var(--stone); margin-top: 0.25rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.f-links { display: flex; gap: 2rem; list-style: none; }
+.f-links a {
+  font-size: 0.7rem;
+  color: var(--stone);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+.f-links a:hover { color: var(--sage-light); }
+
+.f-copy { font-size: 0.65rem; color: #2e2720; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 1.5rem; }
+  .hero-right { min-height: 260px; }
+  .services-intro, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .proc-steps { grid-template-columns: 1fr 1fr; }
+  .proc-steps::before { display: none; }
+  .fr { grid-template-columns: 1fr; }
+  .trust-bar { padding: 1rem 1.5rem; gap: 1.5rem; }
+  footer { padding: 2rem 1.5rem; }
+  .checklist { grid-template-columns: 1fr; }
+  .about-card::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">TW <span>Plastering</span> & Paint</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Tauranga · Mount Maunganui · Bay of Plenty</div>
+    <h1 class="hero-title">
+      Flawless<br>
+      <em>finishes.</em>
+    </h1>
+    <p class="hero-desc">Tim is a BCITO qualified plasterboard finisher and painter with 15+ years experience. One tradesman, one point of contact — from plaster to paint, done properly.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-sage">Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">L5</div>
+        <div class="stat-label">Finish Standard</div>
+      </div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-label">Tradesman, All Jobs</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="800" fill="#ede9e1"/>
+      <!-- Plaster texture suggestion -->
+      <g opacity="0.12" fill="none" stroke="#6b5f52">
+        <path d="M0,200 Q100,190 200,205 Q300,220 400,200 Q500,180 600,200" stroke-width="1"/>
+        <path d="M0,260 Q120,248 240,265 Q360,282 480,258 Q540,246 600,260" stroke-width="0.7"/>
+        <path d="M0,320 Q80,308 180,325 Q300,342 420,315 Q520,295 600,320" stroke-width="1"/>
+        <path d="M0,400 Q140,388 260,405 Q380,422 500,395 Q555,382 600,400" stroke-width="0.7"/>
+        <path d="M0,480 Q100,468 210,485 Q330,502 450,475 Q530,458 600,480" stroke-width="1"/>
+        <path d="M0,560 Q120,548 240,565 Q360,582 480,555 Q545,542 600,560" stroke-width="0.7"/>
+        <path d="M0,640 Q90,628 200,645 Q320,662 440,635 Q525,618 600,640" stroke-width="1"/>
+      </g>
+      <!-- Trowel tool -->
+      <g transform="translate(300,380)" stroke="#9e9488" fill="none" stroke-width="1.5" opacity="0.25">
+        <rect x="-60" y="-120" width="120" height="180" rx="4"/>
+        <line x1="0" y1="60" x2="0" y2="160"/>
+        <rect x="-12" y="155" width="24" height="50" rx="4"/>
+        <line x1="-60" y1="-120" x2="60" y2="-120"/>
+        <line x1="-60" y1="-80" x2="60" y2="-80"/>
+        <line x1="-60" y1="-40" x2="60" y2="-40"/>
+        <line x1="-60" y1="0" x2="60" y2="0"/>
+      </g>
+      <!-- Large TW watermark -->
+      <text x="300" y="500" font-family="Georgia,serif" font-size="280" fill="#9e9488" opacity="0.05" text-anchor="middle">TW</text>
+      <!-- Corner detail -->
+      <line x1="0" y1="0" x2="600" y2="800" stroke="#6b7c62" stroke-width="0.5" opacity="0.08"/>
+    </svg>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-dot"></div>BCITO Qualified</div>
+  <div class="trust-item"><div class="trust-dot"></div>Level 4 & 5 Finishes</div>
+  <div class="trust-item"><div class="trust-dot"></div>Plaster & Paint — One Tradesman</div>
+  <div class="trust-item"><div class="trust-dot"></div>Free Quotes</div>
+  <div class="trust-item"><div class="trust-dot"></div>021 151 1014</div>
+</div>
+
+<section id="services">
+  <div class="inner">
+    <div class="services-intro">
+      <div>
+        <div class="sec-tag">What We Do</div>
+        <h2 class="sec-title">Every finish,<br><em>perfectly done.</em></h2>
+      </div>
+      <div>
+        <p>Clients love having plastering and painting done by one skilled tradesman. No handover between trades, no miscommunication — Tim manages your job from the first skim coat to the final brush stroke.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="svc-name">Interior Plastering</div>
+        <p class="svc-body">Plasterboard finishing to industry recognised Level 4 and Level 5 standards. New builds, renovations, repairs — every wall and ceiling finished to perfection.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="svc-name">Cove & Square Stop</div>
+        <p class="svc-body">Negative detail or cove — Tim installs to a quality finish. Clean lines, sharp edges, and seamless joins that elevate the overall look of any room.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="svc-name">Ceiling & Wall Repairs</div>
+        <p class="svc-body">Cracks, holes, water damage, gib repairs — Tim diagnoses the issue, fixes it properly, and leaves a finish that blends seamlessly with the surrounding surface.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="svc-name">Surface Preparation</div>
+        <p class="svc-body">Full surface skimming, wallpaper removal, and pigment sealing — the foundation of a great finish. We never skip prep work, and it shows in the result.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="svc-name">Painting</div>
+        <p class="svc-body">Interior and exterior painting available on renovation and repair work. Having one tradesman do both plastering and painting means a consistent, high-quality result throughout.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7c62" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="svc-name">Wallpapering</div>
+        <p class="svc-body">Feature walls, full rooms, removal and replacement — Tim handles wallpaper installation as part of a renovation or standalone project, with precision and care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-card">
+          <div class="quote-mark">"</div>
+          <p class="quote-text">You can count on us to show up on time with a smile and get the job done right — working with you to deliver to schedule and budget.</p>
+          <div class="quote-src">— Tim, TW Plastering & Paint</div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="sec-tag">About Tim</div>
+        <h2 class="sec-title">One tradesman.<br><em>15 years. Done right.</em></h2>
+        <p>Tim is a BCITO qualified plasterboard finisher with over 15 years of industry experience across renovations, repair work, commercial buildings, high-end residential, and new builds.</p>
+        <p>What sets TW Plastering apart is the convenience of having your plastering and painting completed by a single skilled tradesman — no handover, no miscommunication, just a consistent quality finish from start to end.</p>
+        <p>Tim's work speaks for itself. Repeat customers and word-of-mouth referrals are the backbone of the business — built on showing up on time, communicating clearly, and never compromising on the finish.</p>
+
+        <div class="checklist">
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>BCITO Qualified</div>
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Level 4 & 5 finishes</div>
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Plaster & paint — one tradie</div>
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>On time, every time</div>
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>No job too small</div>
+          <div class="check"><div class="check-dot"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Free quotes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="inner">
+    <div class="sec-tag">How It Works</div>
+    <h2 class="sec-title">Simple from<br><em>start to finish.</em></h2>
+    <div class="proc-steps">
+      <div class="proc-step">
+        <div class="proc-num">1</div>
+        <div class="proc-title">Free Quote</div>
+        <p class="proc-body">Tim comes to you, assesses the job, and provides a clear, upfront estimate. No surprises.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">2</div>
+        <div class="proc-title">We Plan</div>
+        <p class="proc-body">We agree on scope, timeline and finish level. You stay informed throughout the whole process.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">3</div>
+        <div class="proc-title">Tim Gets to Work</div>
+        <p class="proc-body">Plastering through to painting — one skilled tradesman, clean worksite, consistent quality.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">4</div>
+        <div class="proc-title">Perfect Finish</div>
+        <p class="proc-body">Tim walks through the completed job with you. We don't leave until you're completely happy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="area-band">
+  Tauranga · Mount Maunganui · Papamoa · Bethlehem · Otumoetai · Katikati · Omokoroa · Te Puke · Te Puna
+</div>
+
+<section id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="sec-tag">Get in Touch</div>
+        <h2 class="sec-title">Let's talk about<br><em>your project.</em></h2>
+        <p>Ready to get started? Give Tim a call or fill in the form and he'll be in touch quickly to arrange a free site visit and quote.</p>
+
+        <div class="ci">
+          <div class="ci-label">Phone</div>
+          <a href="tel:0211511014" class="ci-val">021 151 1014</a>
+        </div>
+        <div class="ci">
+          <div class="ci-label">Email</div>
+          <a href="mailto:tim@twplasteringbop.co.nz" class="ci-val">tim@twplasteringbop.co.nz</a>
+        </div>
+        <div class="ci">
+          <div class="ci-label">Location</div>
+          <span class="ci-val">Tauranga & Mount Maunganui</span>
+        </div>
+        <div class="ci">
+          <div class="ci-label">Hours</div>
+          <span class="ci-val">Monday – Saturday, 7am – 5pm</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="c-form">
+          <div class="c-form-title">Request a Free Quote</div>
+          <div class="fr">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Tim"></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="021 000 0000"></div>
+          <div class="fg">
+            <label>Service Needed</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Interior Plastering</option>
+              <option>Cove & Square Stop</option>
+              <option>Ceiling / Wall Repairs</option>
+              <option>Surface Preparation</option>
+              <option>Painting</option>
+              <option>Wallpapering</option>
+              <option>Plaster & Paint Combined</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Tell us about your project</label>
+            <textarea placeholder="Brief overview — new build or reno, rooms involved, any specific finish requirements..."></textarea>
+          </div>
+          <button class="c-submit">Send My Request →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">TW <span>Plastering</span> & Paint</div>
+    <div class="f-sub">Tauranga & Mount Maunganui</div>
+  </div>
+  <ul class="f-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="f-copy">© 2025 TW Plastering & Paint. Tim — BCITO Qualified.</div>
+</footer>
+
+<script>
+  document.querySelector('.c-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = "Sent! Tim will be in touch soon.";
+    this.style.background = '#6b7c62';
+    this.disabled = true;
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--sage)' : ''; });
+  });
+</script>
+</body>
+</html>
